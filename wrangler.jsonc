@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pokebot",
+  "compatibility_date": "2024-09-23",
+  "main": "./src/index.tsx",
+  "assets": {
+    "directory": "./dist"
+  },
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["*/30 9-17 * * 1-5"]
+  },
+  "vars": {
+    "POKEMON_API_URL": "https://pokeapi.co/api/v2/",
+    "DEBUG": "false"
+  },
+  "env": {
+    "production": {
+      "vars": {
+        "POKEMON_API_URL": "https://pokeapi.co/api/v2/",
+        "DEBUG": "false"
+      }
+    },
+    "development": {
+      "vars": {
+        "POKEMON_API_URL": "https://pokeapi.co/api/v2/",
+        "DEBUG": "true"
+      }
+    }
+  }
+}
